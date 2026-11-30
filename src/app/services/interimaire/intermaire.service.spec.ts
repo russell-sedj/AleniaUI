@@ -1,13 +1,16 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
 
-import { IntermaireService } from './intermaire.service';
+import { InterimaireService } from './intermaire.service';
 
-describe('IntermaireService', () => {
-  let service: IntermaireService;
+describe('InterimaireService', () => {
+  let service: InterimaireService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(IntermaireService);
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] });
+    service = TestBed.inject(InterimaireService);
   });
 
   it('should be created', () => {
