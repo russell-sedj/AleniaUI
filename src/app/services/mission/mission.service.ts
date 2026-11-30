@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
+import { environment } from '../../../environments/environment';
 
 export interface MissionDto {
   id: string;
@@ -9,6 +10,7 @@ export interface MissionDto {
   etablissementNom: string;
   etablissementTelephone: string;
   poste: string;
+  service?: string;
   adresse: string;
   description?: string;
   tauxHoraire: number;
@@ -72,7 +74,7 @@ export interface CandidatureDto {
   providedIn: 'root'
 })
 export class MissionService {
-  private readonly API_URL = 'https://localhost:7134/api';
+  private readonly API_URL = environment.apiUrl;
 
   constructor(
     private http: HttpClient,
