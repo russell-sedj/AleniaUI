@@ -396,6 +396,12 @@ export class AuthService {
     return this.currentSessionType === expectedType && this.isAuthenticated();
   }
 
+  // Vrai si une session valide de ce type existe, sans changer le contexte courant
+  hasSession(userType: 'interimaire' | 'etablissement'): boolean {
+    const token = this.getStorageItem('authToken', userType);
+    return !!token && !this.isTokenExpired(token);
+  }
+
   // Méthode pour forcer la réinitialisation de la session
   resetSession(): void {
     console.log('🔄 Réinitialisation forcée de la session');

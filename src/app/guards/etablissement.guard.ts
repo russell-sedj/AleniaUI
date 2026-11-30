@@ -24,7 +24,8 @@ export class EtablissementGuard implements CanActivate {
     }
     
     // Si l'utilisateur est connecté mais en tant qu'intérimaire
-    if (this.authService.isAuthenticated() && this.authService.isUserType('interimaire')) {
+    // (le contexte vient d'être forcé à 'etablissement', on lit donc le stockage intérimaire directement)
+    if (this.authService.hasSession('interimaire')) {
       console.log('❌ Utilisateur intérimaire tente d\'accéder à une page établissement');
       this.router.navigate(['/dashboard-interimaire']);
       return false;

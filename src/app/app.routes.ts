@@ -44,55 +44,33 @@ export const routes: Routes = [
   { path: 'connexion-etablissement', component: LoginEtablissementComponent },
   { path: 'inscription-etablissement', component: InscriptionEtablissementComponent },
   { path: 'contrat', component: ContratComponent },
-  { path: 'disponibilite', component: DisponibiliteComponent },
   { path: 'fiche-poste', component: FichePosteComponent },
-  {
-    path: 'mission-detail-hilguegue',
-    component: MissionDetailHilguegueComponent,
-  },
-  {
-    path: 'mission-detail/:id',
-    component: MissionDetailHilguegueComponent,
-  },
   { path: 'inscription', component: InscriptionComponent },
   { path: 'missions', component: MissionsComponent },
-  { path: 'missions-passes', component: MissionsPassesComponent },
-  { path: 'missions-venir', component: MissionsVenirComponent },
   { path: 'offres-etablissements', component: Offres1Component },
   { path: 'offres-interimaires', component: Offres2Component },
-  { path: 'accueil', component: AccueilComponent },
-  { path: 'page-accueil', redirectTo: '/accueil', pathMatch: 'full' },
-  { path: 'parametre-entreprise', component: ParametreEntrepriseComponent },
-  { path: 'planning-entreprise', component: PlanningEntrepriseComponent },
-  { path: 'prestation', component: PrestationComponent },
-  { path: 'profil1', component: Profil1Component },  { path: 'profil2', component: Profil2Component },
-  { path: 'profil3', component: Profil3Component },  { path: 'questions-frequentes', component: QuestionsFrequentesComponent },
+  { path: 'questions-frequentes', component: QuestionsFrequentesComponent },
   { path: 'qui-sommes-nous', component: QuiSommesNousComponent },
   { path: 'declaration-accessibilite', component: DeclarationAccessibiliteComponent },
   { path: 'plan-du-site', component: PlanDuSiteComponent },
-  
-  // Routes protégées avec guards spécialisés
-  { 
-    path: 'dashboard-interimaire', 
-    component: DashboardInterimaireComponent, 
-    canActivate: [InterimaireGuard] 
-  },
-  { 
-    path: 'dashboard-etablissement', 
-    component: DashboardEtablissementComponent, 
-    canActivate: [EtablissementGuard] 
-  },
-  { 
-    path: 'missions-venir', 
-    component: MissionsVenirComponent, 
-    canActivate: [InterimaireGuard] 
-  },
-  { 
-    path: 'mission-detail/:id', 
-    component: MissionDetailHilguegueComponent, 
-    canActivate: [InterimaireGuard] 
-  },
-  
+
+  // Espace intérimaire
+  { path: 'dashboard-interimaire', component: DashboardInterimaireComponent, canActivate: [InterimaireGuard] },
+  { path: 'missions-venir', component: MissionsVenirComponent, canActivate: [InterimaireGuard] },
+  { path: 'missions-passes', component: MissionsPassesComponent, canActivate: [InterimaireGuard] },
+  { path: 'mission-detail/:id', component: MissionDetailHilguegueComponent, canActivate: [InterimaireGuard] },
+  { path: 'mission-detail-hilguegue', component: MissionDetailHilguegueComponent, canActivate: [InterimaireGuard] },
+  { path: 'disponibilite', component: DisponibiliteComponent, canActivate: [InterimaireGuard] },
+  { path: 'prestation', component: PrestationComponent, canActivate: [InterimaireGuard] },
+  { path: 'profil1', component: Profil1Component, canActivate: [InterimaireGuard] },
+  { path: 'profil2', component: Profil2Component, canActivate: [InterimaireGuard] },
+  { path: 'profil3', component: Profil3Component, canActivate: [InterimaireGuard] },
+
+  // Espace établissement
+  { path: 'dashboard-etablissement', component: DashboardEtablissementComponent, canActivate: [EtablissementGuard] },
+  { path: 'parametre-entreprise', component: ParametreEntrepriseComponent, canActivate: [EtablissementGuard] },
+  { path: 'planning-entreprise', component: PlanningEntrepriseComponent, canActivate: [EtablissementGuard] },
+
   { path: 'page-not-found', component: PageNotFoundComponent },
   { path: '**', component: PageNotFoundComponent },
 ];
